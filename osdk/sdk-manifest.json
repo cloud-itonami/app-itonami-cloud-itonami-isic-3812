@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-381-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3812",
+  "ontologySha256": "65810b69bb500a6f340e881e356a474366a7d057a9f042099b836b6a224e4451",
+  "ontologyMetadataSha256": "9e9426e7735ed3c956ccefbdf1a13a89e136bb61a4d3cb44652e5d2f8e34c329",
+  "sdkTreeSha256": "60e41bbf2a78d1c6cf4b2281cbaa83f79095c26e3116814b124d0b3c52187e26",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a7d5c91943c9525a7ae8423102414bae992f4e4501935005031475455846b947"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "52263ebe11d31fef8b85218750506ba6034c9dfdf47845e96cef99b755dfa7b0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6437df140041b207554113e699546487cbaaea09d77865cd2ca5704f063a92dd"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorSignoff.ts",
+      "sha256": "79ce3d893d04f950661a2ea2e6258cf49a29b6f849e224c3cb2219a1d4f827a6"
+    },
+    {
+      "path": "sdk/ontology/actions/classifyWasteMaterial.ts",
+      "sha256": "182e63e6dcd46cb9c06e53ce0f51aef4cd92a186819c0604733797a0f718ab31"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchCollectionMission.ts",
+      "sha256": "88460d6f255b397f09079d192722b417c2d26b84a547b9c8abbe35311c1d2d36"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCustodyTransfer.ts",
+      "sha256": "a73f9004423f17cbe1ff3b0746ec7c7319f9fdb84e0c8ef7fa666e5f3d65952a"
+    },
+    {
+      "path": "sdk/ontology/actions/registerWasteIntake.ts",
+      "sha256": "3c25832a6944948bdc136d7babfee5d38939ba6b61c2a3d219af50ad97cf0c94"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeTreatmentPermit.ts",
+      "sha256": "658041a8e370258c2150802f0aa7080e7ebde618e2a56723f99dd0b3539eda9f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e2caa8016279ff72b3ae256eed976c55bb787f0fb1a63464bf2df8bad3739607"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a00b329d63458117834a21937a2422bbde1355593c8e4239679fe84abec441ae"
+    },
+    {
+      "path": "sdk/ontology/objects/ChainOfCustodyEntry.ts",
+      "sha256": "dc42930550cae98d456809a92f6bed18910c1accc8462429eac4357bd3c0bdc1"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionMission.ts",
+      "sha256": "d8026d8fed95fd9ab2ba76973055cdff23670237e043f248c20b72733e2df738"
+    },
+    {
+      "path": "sdk/ontology/objects/HazardousWasteGovernor.ts",
+      "sha256": "e876483a6a53b27deff987eaa65798ab24aa633d914761b81e0eb188adaf3c0d"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentPermit.ts",
+      "sha256": "ba085b85a66075f49978c6276bf25653afcb0543923e737ec47180fe7b631e84"
+    },
+    {
+      "path": "sdk/ontology/objects/WasteClassification.ts",
+      "sha256": "21743ca2dcb93d02750cd2654468a5f82881b66ee579815de52d05567b4cd25b"
+    },
+    {
+      "path": "sdk/ontology/objects/WasteIntakeRecord.ts",
+      "sha256": "b02f948925c36d15432183941c3311172850cfac5ab0e8fbe13a7a64e2909ed1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
