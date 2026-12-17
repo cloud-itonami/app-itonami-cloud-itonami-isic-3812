@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CollectionMission } from './CollectionMission.js';
+import type { Isic3812SchemeEntry } from './Isic3812SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HazardousWasteGovernor {
+export namespace Isic3812Receipt {
   export type PropertyKeys =
-    | 'activePolicyCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorLevel'
-    | 'isEnforcementActive'
-    | 'lastPolicyUpdate'
-    | 'signOffRequired'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governor: $SingleLinkAccessor<CollectionMission>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3812SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivePolicyCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activePolicyCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace HazardousWasteGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace HazardousWasteGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorLevel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforcementActive'
+     *   display name: 'ReceiptId'
      */
-    readonly isEnforcementActive: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LastPolicyUpdate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastPolicyUpdate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignOffRequired'
+     *   display name: 'RootCid'
      */
-    readonly signOffRequired: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace HazardousWasteGovernor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HazardousWasteGovernor, HazardousWasteGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3812Receipt, Isic3812Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HazardousWasteGovernor.Props = keyof HazardousWasteGovernor.Props,
-  > = $Osdk.Instance<HazardousWasteGovernor, OPTIONS, K>;
+    K extends keyof Isic3812Receipt.Props = keyof Isic3812Receipt.Props,
+  > = $Osdk.Instance<Isic3812Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HazardousWasteGovernor.Props = keyof HazardousWasteGovernor.Props,
+    K extends keyof Isic3812Receipt.Props = keyof Isic3812Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HazardousWasteGovernor extends $ObjectTypeDefinition {
+export interface Isic3812Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HazardousWasteGovernor';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3812Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HazardousWasteGovernor.ObjectSet;
-    props: HazardousWasteGovernor.Props;
-    linksType: HazardousWasteGovernor.Links;
-    strictProps: HazardousWasteGovernor.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'HazardousWasteGovernor';
-    description: 'The governance entity that gates high-risk and safety-critical actions, requiring human sign-off before any transport without verified manifest or treatment outside permit scope.';
-    displayName: 'Hazardous Waste Governor';
+    objectSet: Isic3812Receipt.ObjectSet;
+    props: Isic3812Receipt.Props;
+    linksType: Isic3812Receipt.Links;
+    strictProps: Isic3812Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3812Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3812.';
+    displayName: 'ISIC-3812 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface HazardousWasteGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governor: $ObjectMetadata.Link<CollectionMission, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic3812SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActivePolicyCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activePolicyCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface HazardousWasteGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface HazardousWasteGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      governorLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforcementActive'
+       *   display name: 'ReceiptId'
        */
-      isEnforcementActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastPolicyUpdate'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastPolicyUpdate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignOffRequired'
+       *   display name: 'RootCid'
        */
-      signOffRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface HazardousWasteGovernor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.HazardousWasteGovernor';
+    rid: 'ri.Isic3812Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HazardousWasteGovernor = {
+export const Isic3812Receipt = {
   type: 'object',
-  apiName: 'HazardousWasteGovernor',
+  apiName: 'Isic3812Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HazardousWasteGovernor',
+    rid: 'ri.Isic3812Receipt',
   },
-} satisfies HazardousWasteGovernor & { internalDoNotUseMetadata: { rid: string } } as HazardousWasteGovernor;
+} satisfies Isic3812Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3812Receipt;
