@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WasteIntakeRecord } from './WasteIntakeRecord.js';
-import type { CollectionMission } from './CollectionMission.js';
-import type { TreatmentPermit } from './TreatmentPermit.js';
+import type { Isic3812ConceptNode } from './Isic3812ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WasteClassification {
+export namespace Isic3812CrosswalkEdge {
   export type PropertyKeys =
-    | 'classificationTimestamp'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardClassCode'
-    | 'permitScopeRequired'
-    | 'requiresSpecialHandling'
-    | 'riskLevel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly classification: $SingleLinkAccessor<WasteIntakeRecord>;
-    readonly classifications: CollectionMission.ObjectSet;
-    readonly classificationsViaCoveredByPermit: TreatmentPermit.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3812ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClassificationTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly classificationTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +58,15 @@ export namespace WasteClassification {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +82,33 @@ export namespace WasteClassification {
     /**
      *   property status: active
      *
-     *   display name: 'HazardClassCode'
+     *   display name: 'MappingRelation'
      */
-    readonly hazardClassCode: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitScopeRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly permitScopeRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresSpecialHandling'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresSpecialHandling: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'TargetConceptCode'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace WasteClassification {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WasteClassification, WasteClassification.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3812CrosswalkEdge, Isic3812CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteClassification.Props = keyof WasteClassification.Props,
-  > = $Osdk.Instance<WasteClassification, OPTIONS, K>;
+    K extends keyof Isic3812CrosswalkEdge.Props = keyof Isic3812CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3812CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteClassification.Props = keyof WasteClassification.Props,
+    K extends keyof Isic3812CrosswalkEdge.Props = keyof Isic3812CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WasteClassification extends $ObjectTypeDefinition {
+export interface Isic3812CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WasteClassification';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3812CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WasteClassification.ObjectSet;
-    props: WasteClassification.Props;
-    linksType: WasteClassification.Links;
-    strictProps: WasteClassification.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'WasteClassification';
-    description: 'The hazardous waste classification assigned to an intake, determining handling requirements, permit scope, and transport rules.';
-    displayName: 'Waste Classification';
+    objectSet: Isic3812CrosswalkEdge.ObjectSet;
+    props: Isic3812CrosswalkEdge.Props;
+    linksType: Isic3812CrosswalkEdge.Links;
+    strictProps: Isic3812CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3812CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3812 concepts to external registries.';
+    displayName: 'ISIC-3812 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,30 @@ export interface WasteClassification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classification: $ObjectMetadata.Link<WasteIntakeRecord, false>;
-      classifications: $ObjectMetadata.Link<CollectionMission, true>;
-      classificationsViaCoveredByPermit: $ObjectMetadata.Link<TreatmentPermit, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic3812ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClassificationTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      classificationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface WasteClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +217,33 @@ export interface WasteClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardClassCode'
+       *   display name: 'MappingRelation'
        */
-      hazardClassCode: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitScopeRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      permitScopeRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresSpecialHandling'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresSpecialHandling: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'TargetConceptCode'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface WasteClassification extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WasteClassification';
+    rid: 'ri.Isic3812CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WasteClassification = {
+export const Isic3812CrosswalkEdge = {
   type: 'object',
-  apiName: 'WasteClassification',
+  apiName: 'Isic3812CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WasteClassification',
+    rid: 'ri.Isic3812CrosswalkEdge',
   },
-} satisfies WasteClassification & { internalDoNotUseMetadata: { rid: string } } as WasteClassification;
+} satisfies Isic3812CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3812CrosswalkEdge;

@@ -1,23 +1,16 @@
-export {
-  approveGovernorSignoff,
-  classifyWasteMaterial,
-  dispatchCollectionMission,
-  recordCustodyTransfer,
-  registerWasteIntake,
-  revokeTreatmentPermit,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ChainOfCustodyEntry,
-  CollectionMission,
-  HazardousWasteGovernor,
-  TreatmentPermit,
-  WasteClassification,
-  WasteIntakeRecord,
+  RepositoryAnchor,
+  Isic3812ConceptNode,
+  Isic3812CrosswalkEdge,
+  Isic3812Receipt,
+  Isic3812SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
